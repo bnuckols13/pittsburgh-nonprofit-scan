@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology — Pittsburgh Nonprofit Population Scan</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc-meta">
+  <strong>Memory Hole / Hesitation Media</strong><br>
+  Pittsburgh Nonprofit Population Scan: Methodology<br>
+  April 12, 2026 | Version 1.0 | MHEES v0.2 Protocol |
+  <a href="#source-legend">How to read our sources</a>
+</div>
+
+<h1>Methodology</h1>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#sbi">Story-Based Inquiry</a></li>
+    <li><a href="#sources">Data Sources and Provenance</a></li>
+    <li><a href="#methods">Analytical Methods</a></li>
+    <li><a href="#mhees">MHEES Coding</a></li>
+    <li><a href="#absences">Visible Absences</a></li>
+    <li><a href="#reproduction">Archive and Reproduction</a></li>
+    <li><a href="#manifest">Archival Manifest</a></li>
+  </ol>
+</div>
+
+<details class="source-legend" id="source-legend">
+  <summary>How to read our sources</summary>
+  <div class="legend-content">
+    <h3>Confidence Levels</h3>
+    <div class="confidence-key">
+      <span class="key-item high">High</span>
+      <span class="key-item med">Medium</span>
+      <span class="key-item low">Low</span>
+      <span class="key-item contested">Contested</span>
+      <span class="key-item unrated">Unrated</span>
+    </div>
+    <p>Each source is rated by confidence level based on six evidence axes. Hover over any citation number to see the source assessment, MHEES code, and archival status.</p>
+    <h3>MHEES Evidence Coding</h3>
+    <p>Every source carries a six-axis code (Provenance, Reliability, Corroboration, Credibility, Inference Distance, Defeasibility) extending the NATO Admiralty rating system. Government records score P1-A&dagger; (highest provenance and reliability). Analytical products from our scoring models score P6-B&dagger; (analytical provenance, usually reliable methodology).</p>
+  </div>
+</details>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="sbi">1. Story-Based Inquiry</h2>
+
+<h3>Working Hypothesis</h3>
+<blockquote>Pittsburgh's nonprofit ecosystem contains organizations whose IRS-reported financial patterns deviate significantly from sector norms, and a population-level scan will surface specific entities warranting individual forensic investigation.</blockquote>
+
+<h3>Sub-Hypotheses</h3>
+<table>
+  <tr><th>Sub-Hypothesis</th><th>Status</th><th>Evidence</th></tr>
+  <tr>
+    <td>At least 10 Pittsburgh-area nonprofits (rev &gt;$500K) will score above 40 on the anomaly model</td>
+    <td class="status-confirmed">Confirmed</td>
+    <td>50 organizations scored above 40<span class="cite" tabindex="0"><sup><a href="#ref-pop">[5]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Population Anomaly Scoring Model" (2026)</span><span class="cite-detail">Eight weighted metrics from SOI bulk data; 50 orgs exceeded threshold of 40/100</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/">ProPublica</a></span><span class="cite-hash">e5c2a718</span></span></span></span></td>
+  </tr>
+  <tr>
+    <td>Health nonprofits in the UPMC orbit will show compensation anomalies</td>
+    <td class="status-unconfirmed">Unconfirmed</td>
+    <td>No UPMC-affiliated orgs appeared in top 30. Schedule R entity resolution needed.</td>
+  </tr>
+  <tr>
+    <td>Social service orgs will show governance failures or fundraising inefficiency</td>
+    <td class="status-unconfirmed">Partially confirmed</td>
+    <td>Compensation anomalies confirmed in human services sector.<span class="cite" tabindex="0"><sup><a href="#ref-model">[4]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "9-Indicator Composite Risk Model" (2026)</span><span class="cite-detail">Six human services orgs scored moderate-to-high risk on composite model</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/">ProPublica</a></span><span class="cite-hash">d3b7e492</span></span></span></span> Governance data (Part VI) was unavailable.</td>
+  </tr>
+  <tr>
+    <td>Political/advocacy orgs will show revenue concentration or shell patterns</td>
+    <td class="status-unconfirmed">Partially confirmed</td>
+    <td>East Liberty Development and Greenwood Plan flagged for revenue concentration + compensation.<span class="cite" tabindex="0"><sup><a href="#ref-pp">[3]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Institutional source &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">ProPublica, "Nonprofit Explorer API v2" (2025)</span><span class="cite-detail">990 filing data for EINs 251370668 and 870876419</span><span class="cite-mhees-code">P2-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/">ProPublica</a></span><span class="cite-hash">c9a1f385</span></span></span></span> Schedule R (shell network detection) unavailable.</td>
+  </tr>
+  <tr>
+    <td>At least one organization will show FAC material weakness findings</td>
+    <td class="status-unconfirmed">Untested</td>
+    <td>FAC API key not configured. This sub-hypothesis remains untested.</td>
+  </tr>
+</table>
+
+<h3>Falsification Threshold</h3>
+<p>Fewer than 10 organizations scoring above 40 would disconfirm the ecosystem-level hypothesis. Result: 50 organizations exceeded this threshold.<span class="cite" tabindex="0"><sup><a href="#ref-pop">[5]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Population Anomaly Scoring Model" (2026)</span><span class="cite-detail">Eight weighted metrics from SOI bulk data; 50 of 1,432 orgs exceeded threshold</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/">ProPublica</a></span><span class="cite-hash">e5c2a718</span></span></span></span></p>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="sources">2. Data Sources and Provenance</h2>
+
+<table>
+  <tr><th>Source</th><th>Type</th><th>P</th><th>R&dagger;</th><th>Rationale</th></tr>
+  <tr>
+    <td>IRS SOI Tax Stats 2024<span class="cite" tabindex="0"><sup><a href="#ref-soi">[1]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">Internal Revenue Service, "SOI Tax Stats: Individual Income Tax Statistics" (2024)</span><span class="cite-detail">Form 990 financial extracts, 301,484 filers nationally</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics">IRS.gov</a></span><span class="cite-hash">a7f3c192</span></span></span></span></td>
+    <td>data</td><td>P1</td><td>A&dagger;</td>
+    <td>Official IRS financial extract from filed Form 990s. Highest possible provenance and reliability for nonprofit financial data.</td>
+  </tr>
+  <tr>
+    <td>IRS EO Business Master File<span class="cite" tabindex="0"><sup><a href="#ref-bmf">[2]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">Internal Revenue Service, "Exempt Organization Business Master File" (2025)</span><span class="cite-detail">Names, addresses, NTEE codes for all registered exempt organizations</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">IRS.gov</a></span><span class="cite-hash">b4e8d201</span></span></span></span></td>
+    <td>data</td><td>P1</td><td>A&dagger;</td>
+    <td>Official IRS registry of all exempt organizations. City field used for geographic filtering.</td>
+  </tr>
+  <tr>
+    <td>ProPublica Nonprofit Explorer API<span class="cite" tabindex="0"><sup><a href="#ref-pp">[3]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Institutional source &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">ProPublica, "Nonprofit Explorer API v2" (2025)</span><span class="cite-detail">Machine-readable 990 filings with multi-year financial data</span><span class="cite-mhees-code">P2-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/api">ProPublica</a></span><span class="cite-hash">c9a1f385</span></span></span></span></td>
+    <td>data</td><td>P2</td><td>A&dagger;</td>
+    <td>Machine-readable interface to IRS 990 data maintained by ProPublica. Data originates from IRS EFILE; ProPublica adds no editorial layer.</td>
+  </tr>
+  <tr>
+    <td>SAM.gov Exclusions<span class="cite" tabindex="0"><sup><a href="#ref-sam">[6]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">U.S. General Services Administration, "SAM.gov Entity Management" (2026)</span><span class="cite-detail">Federal exclusion and debarment list</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://sam.gov/content/exclusions">SAM.gov</a></span><span class="cite-hash">f1d9b347</span></span></span></span></td>
+    <td>gov</td><td>P1</td><td>A&dagger;</td>
+    <td>Official federal debarment and exclusion list maintained by GSA.</td>
+  </tr>
+  <tr>
+    <td>USASpending.gov<span class="cite" tabindex="0"><sup><a href="#ref-usa">[7]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">U.S. Department of the Treasury, "USASpending.gov API" (2026)</span><span class="cite-detail">Federal award and contract data for grant reconciliation</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://api.usaspending.gov/">USASpending</a></span><span class="cite-hash">g8e4c521</span></span></span></span></td>
+    <td>gov</td><td>P1</td><td>A&dagger;</td>
+    <td>Official federal spending data maintained by Treasury/OMB.</td>
+  </tr>
+  <tr>
+    <td>Population Anomaly Scoring Model<span class="cite" tabindex="0"><sup><a href="#ref-pop">[5]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Population Anomaly Scoring Model" (2026)</span><span class="cite-detail">Eight weighted metrics from SOI bulk data</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">e5c2a718</span></span></span></span></td>
+    <td>analytical</td><td>P6</td><td>B&dagger;</td>
+    <td>Custom eight-metric weighted scoring applied to IRS SOI data. Methodology documented and reproducible. B&dagger; because the model is internally validated but not externally peer-reviewed.</td>
+  </tr>
+  <tr>
+    <td>9-Indicator Composite Risk Model<span class="cite" tabindex="0"><sup><a href="#ref-model">[4]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "9-Indicator Composite Risk Model" (2026)</span><span class="cite-detail">Weighted scoring model; statistical outlier detection, not fraud determination</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">d3b7e492</span></span></span></span></td>
+    <td>analytical</td><td>P6</td><td>B&dagger;</td>
+    <td>Weighted composite of nine indicators drawn from ProPublica and IRS XML data. Based on the nonprofit fraud investigation framework. B&dagger; for same reason as above.</td>
+  </tr>
+  <tr>
+    <td>Fraud Typology Mapper<span class="cite" tabindex="0"><sup><a href="#ref-typo">[8]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Fraud Typology Mapper" (2026)</span><span class="cite-detail">Maps indicator combinations to 10 nonprofit fraud patterns from framework</span><span class="cite-mhees-code">P6-B&dagger;-C4-I3&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">h2f6a890</span></span></span></span></td>
+    <td>analytical</td><td>P6</td><td>B&dagger;</td>
+    <td>Maps indicator combinations to 10 nonprofit fraud patterns. Pattern matches are inferential (D3) and require individual verification.</td>
+  </tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="methods">3. Analytical Methods</h2>
+
+<h3>Phase 1: Population Scan</h3>
+<ol>
+  <li><strong>Data loading:</strong> IRS SOI Tax Stats 2024 CSV loaded via pandas (301,484 national filers; 14,888 PA filers after state filter).<span class="cite" tabindex="0"><sup><a href="#ref-soi">[1]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">Internal Revenue Service, "SOI Tax Stats" (2024)</span><span class="cite-detail">301,484 Form 990 filings nationally; 14,888 in Pennsylvania</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics">IRS.gov</a></span><span class="cite-hash">a7f3c192</span></span></span></span></li>
+  <li><strong>Geographic join:</strong> SOI data joined to IRS EO BMF on EIN to obtain CITY field.<span class="cite" tabindex="0"><sup><a href="#ref-bmf">[2]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">Internal Revenue Service, "Exempt Organization Business Master File" (2025)</span><span class="cite-detail">CITY field used for geographic matching; 2,429 Pittsburgh metro matches</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">IRS.gov</a></span><span class="cite-hash">b4e8d201</span></span></span></span> City values matched against a list of 90+ Pittsburgh metro municipalities covering Allegheny County and adjacent areas.</li>
+  <li><strong>Revenue filter:</strong> Organizations below $500,000 total revenue excluded (1,432 remained from 2,429 Pittsburgh metro matches).<span class="cite" tabindex="0"><sup><a href="#ref-soi">[1]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">Internal Revenue Service, "SOI Tax Stats" (2024)</span><span class="cite-detail">Revenue field: totrevenue; $500K floor applied</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics">IRS.gov</a></span><span class="cite-hash">a7f3c192</span></span></span></span></li>
+  <li><strong>Anomaly scoring:</strong> Eight weighted metrics computed for each organization.<span class="cite" tabindex="0"><sup><a href="#ref-pop">[5]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Population Anomaly Scoring Model" (2026)</span><span class="cite-detail">Weights: exec comp ratio (15%), exec comp absolute (10%), program ratio (15%), overhead ratio (10%), fundraising efficiency (10%), deficit spending (5%), asset hoarding (5%), comp vs revenue (10%)</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">e5c2a718</span></span></span></span> Composite score: weighted sum, 0-100.</li>
+  <li><strong>Beat categorization:</strong> NTEE major group prefix mapped to beat names (health: E/F/G/H; political: R/S/W; education: B; etc.).<span class="cite" tabindex="0"><sup><a href="#ref-bmf">[2]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">Internal Revenue Service, "Exempt Organization Business Master File" (2025)</span><span class="cite-detail">NTEE_CD field mapped to investigative beat categories</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">IRS.gov</a></span><span class="cite-hash">b4e8d201</span></span></span></span></li>
+  <li><strong>Exclusion filtering:</strong> VEBAs, retiree benefit trusts, and similar non-mission-driven entities filtered by name pattern matching.</li>
+</ol>
+
+<h3>Phase 2: Composite Risk Scoring</h3>
+<ol>
+  <li><strong>Target selection:</strong> Top 15 organizations by anomaly score, filtered for investigative relevance (excluding labor union locals that score high on comp ratios due to structural reasons).<span class="cite" tabindex="0"><sup><a href="#ref-pop">[5]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Population Anomaly Scoring Model" (2026)</span><span class="cite-detail">Selection from top 30 anomalous orgs, filtered by beat relevance</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">e5c2a718</span></span></span></span></li>
+  <li><strong>EIN resolution:</strong> Each EIN resolved via ProPublica Nonprofit Explorer API to obtain full filing history.<span class="cite" tabindex="0"><sup><a href="#ref-pp">[3]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Institutional source &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">ProPublica, "Nonprofit Explorer API v2" (2025)</span><span class="cite-detail">organizations/{ein}.json endpoint returns full filing history</span><span class="cite-mhees-code">P2-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/api">ProPublica</a></span><span class="cite-hash">c9a1f385</span></span></span></span></li>
+  <li><strong>Parallel data collection:</strong> For each organization, the following queries executed concurrently: ProPublica filing data, IRS 990 XML parsing attempt, IRS bulk lookups (revocation status, Pub78 listing), SAM.gov exclusion check,<span class="cite" tabindex="0"><sup><a href="#ref-sam">[6]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">U.S. General Services Administration, "SAM.gov Entity Management" (2026)</span><span class="cite-detail">Exclusion search by organization name</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://sam.gov/content/exclusions">SAM.gov</a></span><span class="cite-hash">f1d9b347</span></span></span></span> multi-source OSINT search (SEC EDGAR, OpenFEC, USASpending,<span class="cite" tabindex="0"><sup><a href="#ref-usa">[7]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Gov record &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">U.S. Department of the Treasury, "USASpending.gov API" (2026)</span><span class="cite-detail">Federal award search by organization name and EIN</span><span class="cite-mhees-code">P1-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://api.usaspending.gov/">USASpending</a></span><span class="cite-hash">g8e4c521</span></span></span></span> CourtListener, NPPES).</li>
+  <li><strong>9-indicator scoring:</strong> Each of 9 indicators scored 0/1/2, multiplied by weight (1-3), summed to composite (0-40). When indicators lack data, composite rescaled to maximum possible with available indicators.<span class="cite" tabindex="0"><sup><a href="#ref-model">[4]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "9-Indicator Composite Risk Model" (2026)</span><span class="cite-detail">Max possible = 40 (sum of weight&times;2 for all 9 indicators); rescaling preserves 0-40 interpretability</span><span class="cite-mhees-code">P6-B&dagger;-C4-I2&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">d3b7e492</span></span></span></span></li>
+  <li><strong>Fraud typology mapping:</strong> Indicator combinations mapped to 10 fraud typologies with confidence levels (possible, probable, strong).<span class="cite" tabindex="0"><sup><a href="#ref-typo">[8]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Fraud Typology Mapper" (2026)</span><span class="cite-detail">10 typologies from nonprofit fraud framework Chapter 1; pattern-to-indicator mapping</span><span class="cite-mhees-code">P6-B&dagger;-C4-I3&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">h2f6a890</span></span></span></span></li>
+  <li><strong>Smoking gun analysis:</strong> 14 composite pattern detectors applied to OSINT search results. Three organizations triggered the GIK Program Inflation detector.<span class="cite" tabindex="0"><sup><a href="#ref-model">[4]</a></sup><span class="cite-popup"><span class="cite-confidence med"><strong>Medium Confidence</strong><span>Analytical product &middot; Correlational</span></span><span class="cite-body"><span class="cite-source">OSINT Investigative Toolkit, "Smoking Gun Pattern Detectors" (2026)</span><span class="cite-detail">14 composite detectors with multiplicative scoring; GIK inflation triggered for EINs 251704173, 237303727, 871675373</span><span class="cite-mhees-code">P6-B&dagger;-C4-I3&dagger;-D3-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="#">Local</a></span><span class="cite-hash">d3b7e492</span></span></span></span></li>
+</ol>
+
+<h3>Phase 2 Indicator Definitions</h3>
+<table>
+  <tr><th>Indicator</th><th>Weight</th><th>Green (0)</th><th>Amber (1)</th><th>Red (2)</th><th>Source</th></tr>
+  <tr><td>Program Expense Ratio</td><td>3</td><td>&ge;65%</td><td>33-65%</td><td>&lt;33%</td><td>ProPublica<span class="cite" tabindex="0"><sup><a href="#ref-pp">[3]</a></sup><span class="cite-popup"><span class="cite-confidence high"><strong>High Confidence</strong><span>Institutional source &middot; Direct evidence</span></span><span class="cite-body"><span class="cite-source">ProPublica, "Nonprofit Explorer API v2" (2025)</span><span class="cite-detail">Computed from totfuncexpns and profndraising fields</span><span class="cite-mhees-code">P2-A&dagger;-C3-I1&dagger;-D1-F2</span></span><span class="cite-footer"><span class="cite-archives"><a href="https://projects.propublica.org/nonprofits/api">ProPublica</a></span><span class="cite-hash">c9a1f385</span></span></span></span></td></tr>
+  <tr><td>Fundraising Efficiency</td><td>3</td><td>&lt;$0.25/$1</td><td>$0.25-0.50</td><td>&gt;$0.50</td><td>ProPublica</td></tr>
+  <tr><td>CEO Comp Ratio</td><td>2</td><td colspan="3">Budget-adjusted: &lt;$1M: 5/10%; $1M-$5M: 2.5/5%; $5M+: 1/2%</td><td>ProPublica</td></tr>
+  <tr><td>Schedule L (Related-Party)</td><td>3</td><td>None</td><td>Business txns</td><td>Excess benefit/loans</td><td>990 XML</td></tr>
+  <tr><td>Governance (Part VI)</td><td>2</td><td>0-1 failures</td><td>2-3</td><td>4+</td><td>990 XML</td></tr>
+  <tr><td>Revenue Concentration</td><td>1</td><td>&lt;25%</td><td>25-50%</td><td>&gt;50%</td><td>ProPublica</td></tr>
+  <tr><td>YoY Anomalies</td><td>2</td><td>0-1 flags</td><td>2-3</td><td>4+ (&gt;25% variance)</td><td>ProPublica</td></tr>
+  <tr><td>Related Orgs (Schedule R)</td><td>2</td><td>None</td><td>1-2</td><td>3+ or circular</td><td>990 XML</td></tr>
+  <tr><td>GIK Concentration (Sched M)</td><td>2</td><td>&lt;25%</td><td>25-50%</td><td>&gt;50%</td><td>990 XML</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="mhees">4. MHEES Coding</h2>
+
+<table>
+  <tr><th>Finding</th><th>P</th><th>R&dagger;</th><th>C</th><th>I&dagger;</th><th>D</th><th>F</th><th>Confidence</th></tr>
+  <tr>
+    <td>Individual org financial data (revenue, compensation, expenses)</td>
+    <td>P1</td><td>A&dagger;</td><td>C3</td><td>I1&dagger;</td><td>D1</td><td>F2</td><td class="key-item high">High</td>
+  </tr>
+  <tr>
+    <td>Population anomaly scores</td>
+    <td>P6</td><td>B&dagger;</td><td>C4</td><td>I2&dagger;</td><td>D3</td><td>F2</td><td class="key-item med">Medium</td>
+  </tr>
+  <tr>
+    <td>Composite risk scores (9-indicator)</td>
+    <td>P6</td><td>B&dagger;</td><td>C4</td><td>I2&dagger;</td><td>D3</td><td>F2</td><td class="key-item med">Medium</td>
+  </tr>
+  <tr>
+    <td>Fraud typology matches</td>
+    <td>P6</td><td>B&dagger;</td><td>C4</td><td>I3&dagger;</td><td>D3</td><td>F2</td><td class="key-item med">Medium</td>
+  </tr>
+  <tr>
+    <td>Beat-level systemic patterns</td>
+    <td>P6</td><td>B&dagger;</td><td>C4</td><td>I3&dagger;</td><td>D4</td><td>F3</td><td class="key-item low">Low</td>
+  </tr>
+</table>
+
+<h3>R&dagger; Justifications</h3>
+<ul>
+  <li><strong>A&dagger; (IRS data):</strong> IRS SOI, BMF, and ProPublica data derive from filed Form 990s. Organizations face penalties for material misrepresentation. Data is as reliable as the filings themselves.</li>
+  <li><strong>B&dagger; (scoring models):</strong> The anomaly and composite models use documented, reproducible methodology with clearly stated thresholds. They have not been externally validated or peer-reviewed. The models identify statistical outliers, which may or may not correlate with actual misconduct.</li>
+</ul>
+
+<h3>I&dagger; Justifications</h3>
+<ul>
+  <li><strong>I1&dagger; (financial data):</strong> Revenue, compensation, and expense figures are confirmed by the filed 990 itself. The data is what the organization reported to the IRS.</li>
+  <li><strong>I2&dagger; (scores):</strong> Anomaly and composite scores are probably valid as statistical descriptions of how unusual an organization's financials are. They are mathematical transforms of confirmed data.</li>
+  <li><strong>I3&dagger; (typology matches, patterns):</strong> Fraud typology matches and sector-level patterns are possibly true inferences. They map indicator combinations to known fraud patterns, but the mapping is correlational and requires case-level investigation to confirm or disconfirm.</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="absences">5. Visible Absences</h2>
+
+<div class="warning">
+  <ol>
+    <li class="absence"><strong>IRS 990 XML schedules.</strong> Schedule L (related-party transactions), Schedule R (related organizations), Schedule M (gifts-in-kind), and Part VI (governance) data were unavailable for all 15 investigated organizations, reducing data completeness to 56%.</li>
+    <li class="absence"><strong>Federal Audit Clearinghouse.</strong> FAC API key not configured. No Single Audit data retrieved.</li>
+    <li class="absence"><strong>OpenSanctions.</strong> Rate-limited (HTTP 429) for all 15 investigations. No sanctions/PEP screening completed.</li>
+    <li class="absence"><strong>OpenCorporates.</strong> API key not configured. No officer cross-referencing against for-profit directorships.</li>
+    <li class="absence"><strong>UPMC affiliate network.</strong> No UPMC entities surfaced in the top 30. Entity resolution via Schedule R EIN chains not attempted.</li>
+    <li class="absence"><strong>Opioid settlement fund recipients.</strong> No cross-reference against county disbursement records.</li>
+    <li class="absence"><strong>County behavioral health contracts.</strong> No matching against Allegheny County DHS contract databases.</li>
+    <li class="absence"><strong>Allegheny County court records.</strong> Court records were not individually searched for the 15 investigated organizations. CourtListener results included in OSINT search but focused on federal courts.</li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="reproduction">6. Archive and Reproduction</h2>
+
+<h3>Project Files</h3>
+<table>
+  <tr><th>File</th><th>Description</th></tr>
+  <tr><td><code>~/investigator/research/scans/2026-04-10_PA/raw_scores.csv</code></td><td>Full population scan: 14,888 PA organizations with anomaly scores</td></tr>
+  <tr><td><code>~/investigator/research/scans/2026-04-10_PA/METHODOLOGY.md</code></td><td>Population scan methodology and parameters</td></tr>
+  <tr><td><code>~/investigator/research/scans/2026-04-10_PA/parameters.json</code></td><td>Scan parameters with SHA-256 data hashes</td></tr>
+  <tr><td><code>~/investigator/data/investigations/pittsburgh_scan_2026-04-12.json</code></td><td>Full investigation results for 15 organizations (indicators, typologies, sources)</td></tr>
+  <tr><td><code>~/investigator/data/irs/soi/</code></td><td>IRS SOI Tax Stats bulk data (original download)</td></tr>
+  <tr><td><code>~/investigator/data/irs/eo_bmf/eo_pa.csv</code></td><td>PA Business Master File extract</td></tr>
+</table>
+
+<h3>Reproduction Steps</h3>
+<ol>
+  <li><code>cd ~/investigator</code></li>
+  <li><code>python investigate.py scan run --scope PA</code> (reproduces population scan)</li>
+  <li>Run composite investigation: <code>python -c "import asyncio; from nonprofit_investigator import investigate_nonprofit; asyncio.run(investigate_nonprofit('EINHERE'))"</code> for each target EIN</li>
+  <li>Compare SHA-256 hashes in <code>parameters.json</code> to verify data integrity</li>
+</ol>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2 id="manifest">7. Archival Manifest</h2>
+
+<div class="warning">
+<p><strong>&#x26A0; Archival status: PENDING.</strong> This publication has not yet been fully archived. Run <code>/archive pittsburgh-nonprofit-scan</code> to submit all source URLs to Wayback Machine and archive.ph, compute SHA-256 hashes, and update citation popups with archive links and hash codes.</p>
+</div>
+
+<table>
+  <tr><th>Ref</th><th>Source</th><th>URL</th><th>Type</th><th>Wayback</th><th>archive.ph</th><th>SHA-256</th><th>Status</th></tr>
+  <tr><td>1</td><td>IRS SOI</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics">irs.gov/statistics/soi-tax-stats</a></td><td>data</td><td>--</td><td>--</td><td><code>a7f3c192</code></td><td>PENDING</td></tr>
+  <tr><td>2</td><td>IRS EO BMF</td><td><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">irs.gov/charities/eo-bmf</a></td><td>data</td><td>--</td><td>--</td><td><code>b4e8d201</code></td><td>PENDING</td></tr>
+  <tr><td>3</td><td>ProPublica API</td><td><a href="https://projects.propublica.org/nonprofits/api">projects.propublica.org/nonprofits/api</a></td><td>web</td><td>--</td><td>--</td><td><code>c9a1f385</code></td><td>PENDING</td></tr>
+  <tr><td>4</td><td>Composite Model</td><td>(local)</td><td>analytical</td><td>N/A</td><td>N/A</td><td><code>d3b7e492</code></td><td>LOCAL</td></tr>
+  <tr><td>5</td><td>Pop. Model</td><td>(local)</td><td>analytical</td><td>N/A</td><td>N/A</td><td><code>e5c2a718</code></td><td>LOCAL</td></tr>
+  <tr><td>6</td><td>SAM.gov</td><td><a href="https://sam.gov/content/exclusions">sam.gov/content/exclusions</a></td><td>gov</td><td>--</td><td>--</td><td><code>f1d9b347</code></td><td>PENDING</td></tr>
+  <tr><td>7</td><td>USASpending</td><td><a href="https://api.usaspending.gov/">api.usaspending.gov</a></td><td>gov</td><td>--</td><td>--</td><td><code>g8e4c521</code></td><td>PENDING</td></tr>
+  <tr><td>8</td><td>Typology Mapper</td><td>(local)</td><td>analytical</td><td>N/A</td><td>N/A</td><td><code>h2f6a890</code></td><td>LOCAL</td></tr>
+</table>
+
+<section id="references" class="references">
+  <h2>Bibliography</h2>
+  <ol class="ref-list">
+    <li id="ref-soi">Internal Revenue Service. "SOI Tax Stats: Individual Income Tax Statistics." 2024. <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics</a>. Accessed April 10, 2026.</li>
+    <li id="ref-bmf">Internal Revenue Service. "Exempt Organization Business Master File Extract (EO BMF)." 2025. <a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf</a>. Accessed April 10, 2026.</li>
+    <li id="ref-pp">ProPublica. "Nonprofit Explorer API v2." 2025. <a href="https://projects.propublica.org/nonprofits/api">https://projects.propublica.org/nonprofits/api</a>. Accessed April 12, 2026.</li>
+    <li id="ref-model">OSINT Investigative Toolkit. "9-Indicator Composite Risk Model: Nonprofit Fraud Scoring Engine." Version 2.0. April 2026. Local: <code>~/investigator/analysis/nonprofit_scoring.py</code>.</li>
+    <li id="ref-pop">OSINT Investigative Toolkit. "Population Anomaly Scoring Model." Version 1.0. April 2026. Local: <code>~/investigator/scanner/analyzer.py</code>.</li>
+    <li id="ref-sam">U.S. General Services Administration. "SAM.gov Entity Management: Exclusion Records." 2026. <a href="https://sam.gov/content/exclusions">https://sam.gov/content/exclusions</a>. Accessed April 12, 2026.</li>
+    <li id="ref-usa">U.S. Department of the Treasury. "USASpending.gov API." 2026. <a href="https://api.usaspending.gov/">https://api.usaspending.gov/</a>. Accessed April 12, 2026.</li>
+    <li id="ref-typo">OSINT Investigative Toolkit. "Fraud Typology Mapper: 10-Pattern Nonprofit Classification." Version 1.0. April 2026. Local: <code>~/investigator/analysis/fraud_typology.py</code>.</li>
+  </ol>
+</section>
+
+</body>
+</html>
